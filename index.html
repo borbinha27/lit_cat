@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>trabalho</title>
+  <script type="module">
+    import { LitElement, html, css } from 'https://unpkg.com/lit@3/index.js?module';
+
+    class CatViewer extends LitElement {
+      static properties = {
+        catUrl: { type: String },
+        loading: { type: Boolean }
+      };
+
+      static styles = css`
+        :host {
+          display: block;
+          text-align: center;
+          font-family: Arial, sans-serif;
+          margin-top: 20px;
+        }
+        img {
+          border-radius: 12px;
+          width: 350px;
+        }
+        button {
+          margin-bottom: 15px;
+          padding: 10px 15px;
+          font-size: 16px;
+          cursor: pointer;
+        }
+      `;
+
+      constructor() {
+        super();
+        this.catUrl = "";
+        this.loading = false;
+      }
+
+      connectedCallback() {
+        super.connectedCallback();
+        this.loadCat();
+      }
+
+      async loadCat() {
+        this.loading = true;
+
+        try {
+          const res = await fetch("https://api.thecatapi.com/v1/images/search");
+          const data = await res.json();
+          this.catUrl = data[0].url;
+        } catch (err) {
+          console.error("Erro ao carregar gato:", err);
+        }
+
+        this.loading = false;
+      }
+
+      render() {
+        return html`
+          <h1>Lit + TheCatAPI</h1>
+
+          <button @click="${this.loadCat}">Carregar outro gato</button>
+
+          ${this.loading
+            ? html`<p>Carregando...</p>`
+            : html`<img src="${this.catUrl}" />`}
+        `;
+      }
+    }
+
+    customElements.define("cat-viewer", CatViewer);
+  </script>
+</head>
+<body>
+  <cat-viewer></cat-viewer>
+</body>
+</html>
