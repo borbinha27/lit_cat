@@ -12,25 +12,6 @@
         loading: { type: Boolean }
       };
 
-      static styles = css`
-        :host {
-          display: block;
-          text-align: center;
-          font-family: Arial, sans-serif;
-          margin-top: 20px;
-        }
-        img {
-          border-radius: 12px;
-          width: 350px;
-        }
-        button {
-          margin-bottom: 15px;
-          padding: 10px 15px;
-          font-size: 16px;
-          cursor: pointer;
-        }
-      `;
-
       constructor() {
         super();
         this.catUrl = "";
@@ -62,11 +43,28 @@
 
           <button @click="${this.loadCat}">Carregar outro gato</button>
 
-          ${this.loading
-            ? html`<p>Carregando...</p>`
-            : html`<img src="${this.catUrl}" />`}
+          ${this.loading ? html`<p>Carregando...</p>`: html`<img src="${this.catUrl}" />`}
         `;
       }
+
+      static styles = css`
+        :host {
+          display: block;
+          text-align: center;
+          font-family: Arial, sans-serif;
+          margin-top: 20px;
+        }
+        img {
+          border-radius: 12px;
+          width: 350px;
+        }
+        button {
+          margin-bottom: 15px;
+          padding: 10px 15px;
+          font-size: 16px;
+          cursor: pointer;
+        }
+      `;
     }
 
     customElements.define("cat-viewer", CatViewer);
